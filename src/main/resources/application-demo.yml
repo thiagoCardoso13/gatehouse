@@ -1,0 +1,13 @@
+# Made-up values for running on your own machine. Never enable this profile anywhere else.
+gatehouse:
+  users:
+    - username: alice
+      password: demo-only-password
+      name: Alice Example
+      email: alice@example.com
+  clients:
+    - id: demo-cli
+      name: Demo command line client
+      redirect-uris: ["http://127.0.0.1:9999/callback"]
+      scopes: [openid, profile, email, offline_access]
+      grant-types: [authorization_code, refresh_token]

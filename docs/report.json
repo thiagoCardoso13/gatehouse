@@ -1,0 +1,388 @@
+{
+ "tests": 41,
+ "attacks": [
+  {
+   "test": "replayedCode",
+   "name": "Replay an authorization code"
+  },
+  {
+   "test": "concurrentCodeRedemption",
+   "name": "Redeem one code from many requests at once"
+  },
+  {
+   "test": "interceptedCode",
+   "name": "Use an intercepted code without the PKCE verifier"
+  },
+  {
+   "test": "revocationByLeakedCode",
+   "name": "Revoke a user's tokens by replaying a leaked code"
+  },
+  {
+   "test": "pkceDowngrade",
+   "name": "Downgrade PKCE: no challenge, or method plain"
+  },
+  {
+   "test": "codeOfAnotherClient",
+   "name": "Redeem another client's code"
+  },
+  {
+   "test": "redirectUriChangedAtTheTokenEndpoint",
+   "name": "Change the redirect URI between the two steps"
+  },
+  {
+   "test": "expiredCode",
+   "name": "Use a code after its 60 seconds"
+  },
+  {
+   "test": "lookAlikeRedirectUris",
+   "name": "Point redirect_uri at a look-alike address"
+  },
+  {
+   "test": "openRedirectThroughErrors",
+   "name": "Use the error response as an open redirect"
+  },
+  {
+   "test": "repeatedParameter",
+   "name": "Send redirect_uri twice"
+  },
+  {
+   "test": "reusedRefreshToken",
+   "name": "Use a stolen refresh token after its owner did"
+  },
+  {
+   "test": "concurrentRefresh",
+   "name": "Use one refresh token from many requests at once"
+  },
+  {
+   "test": "refreshTokenOfAnotherClient",
+   "name": "Refresh another client's token"
+  },
+  {
+   "test": "scopeEscalation",
+   "name": "Ask for more scope while refreshing"
+  },
+  {
+   "test": "refreshNeverExtendsTheGrant",
+   "name": "Keep refreshing forever"
+  },
+  {
+   "test": "deadAccessToken",
+   "name": "Use an access token after it expired or was revoked"
+  },
+  {
+   "test": "othersTokens",
+   "name": "Revoke or inspect another client's token"
+  },
+  {
+   "test": "databaseDump",
+   "name": "Read usable tokens out of a database dump"
+  },
+  {
+   "test": "clientWithoutSecret",
+   "name": "Act as a confidential client without its secret"
+  },
+  {
+   "test": "secretInTheUrl",
+   "name": "Put the client secret in the URL"
+  },
+  {
+   "test": "forgedConsent",
+   "name": "Approve a consent form from another site (CSRF)"
+  },
+  {
+   "test": "requestFromAnotherSession",
+   "name": "Sign the victim in to the attacker's pending request"
+  },
+  {
+   "test": "sessionFixation",
+   "name": "Plant a session id before the victim signs in"
+  },
+  {
+   "test": "consentTwice",
+   "name": "Answer the same consent form twice"
+  },
+  {
+   "test": "passwordGuessing",
+   "name": "Guess a password"
+  },
+  {
+   "test": "parallelPasswordGuessing",
+   "name": "Guess many passwords in parallel to get past the limit"
+  },
+  {
+   "test": "enormousUsername",
+   "name": "Break sign-in with an enormous username"
+  },
+  {
+   "test": "userEnumeration",
+   "name": "Find out which usernames exist"
+  },
+  {
+   "test": "crossSiteScripting",
+   "name": "Inject script into the sign-in and consent pages"
+  },
+  {
+   "test": "clickjacking",
+   "name": "Frame the consent page (clickjacking)"
+  },
+  {
+   "test": "cookieFlags",
+   "name": "Read the session cookie from script or send it cross-site"
+  },
+  {
+   "test": "issuerInEveryAnswer",
+   "name": "Mix up two identity providers"
+  }
+ ],
+ "mutations": [
+  {
+   "name": "code_reusable",
+   "description": "An authorization code can be used more than once",
+   "caughtBy": [
+    "AttackTest.concurrentCodeRedemption",
+    "AttackTest.replayedCode"
+   ]
+  },
+  {
+   "name": "code_replay_keeps_tokens",
+   "description": "A replayed code is refused but its tokens stay valid",
+   "caughtBy": [
+    "AttackTest.replayedCode"
+   ]
+  },
+  {
+   "name": "code_check_then_act",
+   "description": "Code spent with a read followed by a write",
+   "caughtBy": [
+    "AttackTest.concurrentCodeRedemption"
+   ]
+  },
+  {
+   "name": "pkce_not_verified",
+   "description": "The PKCE verifier is not compared with the challenge",
+   "caughtBy": [
+    "AttackTest.interceptedCode",
+    "AttackTest.revocationByLeakedCode"
+   ]
+  },
+  {
+   "name": "pkce_plain_accepted",
+   "description": "Any code_challenge_method is accepted",
+   "caughtBy": [
+    "AttackTest.pkceDowngrade"
+   ]
+  },
+  {
+   "name": "code_not_bound_to_client",
+   "description": "Any client can redeem any code",
+   "caughtBy": [
+    "AttackTest.codeOfAnotherClient"
+   ]
+  },
+  {
+   "name": "redirect_not_rechecked",
+   "description": "redirect_uri is not compared at the token endpoint",
+   "caughtBy": [
+    "AttackTest.redirectUriChangedAtTheTokenEndpoint"
+   ]
+  },
+  {
+   "name": "code_never_expires",
+   "description": "Code expiry is ignored",
+   "caughtBy": [
+    "AttackTest.expiredCode"
+   ]
+  },
+  {
+   "name": "redirect_prefix_match",
+   "description": "redirect_uri is matched by prefix",
+   "caughtBy": [
+    "AttackTest.lookAlikeRedirectUris"
+   ]
+  },
+  {
+   "name": "errors_redirect_anywhere",
+   "description": "Errors are redirected before redirect_uri is validated",
+   "caughtBy": [
+    "AttackTest.lookAlikeRedirectUris",
+    "AttackTest.openRedirectThroughErrors",
+    "AttackTest.repeatedParameter",
+    "RandomRequestTest.junkIsRefusedWithoutServerErrors"
+   ]
+  },
+  {
+   "name": "repeated_params_accepted",
+   "description": "A repeated parameter is accepted, first value wins",
+   "caughtBy": [
+    "AttackTest.repeatedParameter"
+   ]
+  },
+  {
+   "name": "refresh_reuse_keeps_family",
+   "description": "A reused refresh token is refused but the family survives",
+   "caughtBy": [
+    "AttackTest.concurrentRefresh",
+    "AttackTest.reusedRefreshToken"
+   ]
+  },
+  {
+   "name": "refresh_check_then_act",
+   "description": "Refresh token spent with a read followed by a write",
+   "caughtBy": [
+    "AttackTest.concurrentRefresh"
+   ]
+  },
+  {
+   "name": "refresh_not_bound_to_client",
+   "description": "Any client can use any refresh token",
+   "caughtBy": [
+    "AttackTest.refreshTokenOfAnotherClient"
+   ]
+  },
+  {
+   "name": "refresh_scope_unchecked",
+   "description": "A refresh may ask for any scope",
+   "caughtBy": [
+    "AttackTest.scopeEscalation"
+   ]
+  },
+  {
+   "name": "refresh_extends_grant",
+   "description": "Each rotation gets a full lifetime again",
+   "caughtBy": [
+    "AttackTest.refreshNeverExtendsTheGrant"
+   ]
+  },
+  {
+   "name": "userinfo_ignores_revocation",
+   "description": "userinfo accepts tokens of a revoked grant",
+   "caughtBy": [
+    "AttackTest.concurrentRefresh",
+    "AttackTest.deadAccessToken",
+    "AttackTest.replayedCode",
+    "AttackTest.reusedRefreshToken"
+   ]
+  },
+  {
+   "name": "secret_not_checked",
+   "description": "Any client secret is accepted",
+   "caughtBy": [
+    "AttackTest.clientWithoutSecret"
+   ]
+  },
+  {
+   "name": "secret_in_url_accepted",
+   "description": "Token endpoint accepts parameters in the URL",
+   "caughtBy": [
+    "AttackTest.secretInTheUrl"
+   ]
+  },
+  {
+   "name": "others_tokens_revocable",
+   "description": "A client can revoke another client's token",
+   "caughtBy": [
+    "AttackTest.othersTokens"
+   ]
+  },
+  {
+   "name": "no_csrf_check",
+   "description": "The form token is not checked",
+   "caughtBy": [
+    "AttackTest.forgedConsent"
+   ]
+  },
+  {
+   "name": "request_not_bound_to_session",
+   "description": "Any session can answer any pending request",
+   "caughtBy": [
+    "AttackTest.requestFromAnotherSession"
+   ]
+  },
+  {
+   "name": "session_kept_at_sign_in",
+   "description": "The session id is not changed at sign-in",
+   "caughtBy": [
+    "AttackTest.sessionFixation"
+   ]
+  },
+  {
+   "name": "consent_replayable",
+   "description": "A consent form can be submitted again",
+   "caughtBy": [
+    "AttackTest.consentTwice"
+   ]
+  },
+  {
+   "name": "no_login_limit",
+   "description": "Password guesses are unlimited",
+   "caughtBy": [
+    "AttackTest.parallelPasswordGuessing",
+    "AttackTest.passwordGuessing"
+   ]
+  },
+  {
+   "name": "limit_counts_before_recording",
+   "description": "Attempts are counted before being recorded",
+   "caughtBy": [
+    "AttackTest.parallelPasswordGuessing"
+   ]
+  },
+  {
+   "name": "unknown_user_says_so",
+   "description": "The error tells whether the username exists",
+   "caughtBy": [
+    "AttackTest.userEnumeration"
+   ]
+  },
+  {
+   "name": "html_not_escaped",
+   "description": "Values are put in the pages unescaped",
+   "caughtBy": [
+    "AttackTest.crossSiteScripting"
+   ]
+  },
+  {
+   "name": "frameable_pages",
+   "description": "Pages may be framed",
+   "caughtBy": [
+    "AttackTest.clickjacking"
+   ]
+  },
+  {
+   "name": "cookie_readable_by_script",
+   "description": "The session cookie is not HttpOnly",
+   "caughtBy": [
+    "AttackTest.cookieFlags"
+   ]
+  },
+  {
+   "name": "tokens_stored_in_clear",
+   "description": "Tokens are stored as they are",
+   "caughtBy": [
+    "AttackTest.databaseDump"
+   ]
+  },
+  {
+   "name": "no_issuer_in_response",
+   "description": "The authorization response does not name the issuer",
+   "caughtBy": [
+    "AttackTest.issuerInEveryAnswer",
+    "FlowTest.anIndependentClientLibraryCompletesTheFlowAndAcceptsTheIdToken"
+   ]
+  },
+  {
+   "name": "form_action_blocks_client",
+   "description": "CSP form-action leaves out the client, so browsers block the answer",
+   "caughtBy": [
+    "FlowTest.theConsentPageAllowsTheRedirectThatFollowsItsForm"
+   ]
+  },
+  {
+   "name": "username_length_unchecked",
+   "description": "An enormous username reaches the database index",
+   "caughtBy": [
+    "AttackTest.enormousUsername"
+   ]
+  }
+ ]
+}

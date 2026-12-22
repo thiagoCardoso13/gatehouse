@@ -1,0 +1,10 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/gatehouse}
+    username: ${DATABASE_USER:gatehouse}
+    password: ${DATABASE_PASSWORD:gatehouse}
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: none
+gatehouse:
+  issuer: ${ISSUER:http://localhost:8080}
